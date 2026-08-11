@@ -1,0 +1,10 @@
+[target.'cfg(all(target_arch = "arm", target_os = "none"))']
+runner = "probe-rs run --chip RP2040"
+# Use below if there is no Pi Debug Probe
+# Hold BOOTSEL, plugin, then cargo run
+# runner = "picotool load --update --verify --execute -t elf"
+[build]
+target = "thumbv6m-none-eabi"
+
+[env]
+DEFMT_LOG = "info"
